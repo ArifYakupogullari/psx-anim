@@ -435,6 +435,10 @@ more = [props.duplicate(drone, f".{i:02d}") for i in range(10)]   # drivers re-t
 
 The shooting script (2026-12-06) is broken into 46 shots, 226 s at 30 fps.
 
+A new film starts from `docs/script-writing-prompt.md`. Paste the whole file into a new chat: it
+interviews you, then writes a shooting script in a fixed form. The form covers shots, exact lines with
+acting notes, motion prompts, voices, expressions and new assets, all within what this pipeline can build.
+
 | File | What it is |
 |---|---|
 | `scripts/film/shots.yaml` | the shot list, edited by hand: id, duration, camera mark (or `card` for a 2D-only shot), lighting state, narrator line, caption, speech bubbles, overlays, face keys, sound notes |

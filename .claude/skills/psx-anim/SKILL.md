@@ -163,6 +163,22 @@ Notes:
   the spectrogram, so takes are checked by measurement, not by ear. Say that in reports unless Arif has
   listened.
 
+## A new film
+
+Arif writes new scripts in a separate chat with `docs/script-writing-prompt.md`: he pastes the whole file,
+and the chat interviews him and returns a shooting script in a fixed form. When he brings one back:
+1. Read it against the prompt's checklist. List what fails, the open questions (section 5.6) and every NEW
+   asset (5.5) before building anything.
+2. Map the sections:
+   - shots (4) go to a new shot list like `scripts/film/shots.yaml`;
+   - spoken lines (5.1, with `say` and `act`) go to the `lines:` of the cut;
+   - motions (5.2) go to a new `gpu/prompts_<film>.yaml`;
+   - cast voices (2) go to `scripts/audio/voices.yaml`;
+   - expressions (5.4) go to `scripts/lib/cast_faces.py`.
+3. Build in small steps: one set or shot first, render a test frame, look at it, then the rest.
+
+Keep the prompt up to date when the pipeline gains or loses something (assets, limits, sound names).
+
 ## Long film and 3D
 
 The commands are in the README (Film, Rendering, Overlays, Audio, Kimodo on Vera). Blender renders are
