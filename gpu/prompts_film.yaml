@@ -1,0 +1,42 @@
+# "From Hybrid to Hive": every humanoid motion in the shooting script (M01-M22, appendix)
+# plus the extras the shot list needs (idle, walks, step-ins). 3 variants each: keep the funniest.
+# Durations cover the whole shot where the character is on screen the whole time.
+defaults:
+  model: kimodo-soma-rp-v1.2
+  diffusion_steps: 100
+  variants: 3
+  bvh: true
+
+motions:
+  - {id: M01_erik_lift, seed: 1001, duration: 8.0, prompt: "A person proudly lifts an object above their head with both hands, then holds it there."}
+  - {id: M02_sofia_thumbs, seed: 1002, duration: 3.0, prompt: "A person stands still and gives a slow, unenthusiastic thumbs up with one hand."}
+  - {id: M03_erik_stairs, seed: 1003, duration: 4.0, prompt: "A person walks confidently down stairs holding something overhead with both hands."}
+  - {id: M04_rev_argue, seed: 1004, duration: 6.0, prompt: "A person argues angrily, shaking a paper in one hand and pointing with the other."}
+  - {id: M05_lasse_tape, seed: 1005, duration: 4.0, prompt: "A person tapes a paper to a wall, steps back and tilts their head."}
+  - {id: M06_erik_shock, seed: 1006, duration: 5.0, prompt: "A person looks up slowly, then recoils in shock, stepping backwards."}
+  - {id: M07_lasse_pat, seed: 1007, duration: 4.0, prompt: "A person walks up, pats someone on the shoulder and walks away."}
+  - {id: M07b_erik_sad_stand, seed: 1027, duration: 4.0, prompt: "A person stands still with their head down, sad."}
+  - {id: M08_erik_slump, seed: 1008, duration: 10.0, prompt: "A person sits slumped with their head down, sad."}
+  - {id: M09_erik_turn_head, seed: 1009, duration: 4.0, prompt: "A seated person slowly turns their head to look at their own right shoulder."}
+  - {id: M10_rev_fall, seed: 1010, duration: 3.0, prompt: "A person loses balance and falls over sideways."}
+  - {id: M11_erik_knuckles, seed: 1011, duration: 5.0, prompt: "A person stands up from sitting and excitedly cracks their knuckles."}
+  - {id: M12a_erik_runup, seed: 1012, duration: 4.0, prompt: "A person walks backwards a few steps, then runs forward."}
+  - {id: M12b_erik_jump, seed: 1032, duration: 3.0, prompt: "A person runs forward and jumps high with both arms up, then lands."}
+  - {id: M13_erik_stamp, seed: 1013, duration: 5.0, prompt: "A person lifts a heavy object from the ground with both hands and slams it down."}
+  - {id: M14_lasse_sip, seed: 1014, duration: 4.0, prompt: "A person sips from a cup, then freezes in surprise."}
+  - {id: M15_erik_tap, seed: 1015, duration: 3.0, prompt: "A person reaches out and taps on a wall with one finger."}
+  - {id: M16_sofia_wave, seed: 1016, duration: 3.0, prompt: "A person stands still and gives a small wave with one hand."}
+  - {id: M17_worker_tired, seed: 1017, duration: 5.0, prompt: "A tired person walks forward slowly with slumped shoulders."}
+  - {id: M18_erik_drop_cheer, seed: 1018, duration: 6.0, prompt: "A person walks in holding a cup, drops it in surprise, then celebrates."}
+  - {id: M19_erik_pat_dog, seed: 1019, duration: 3.0, prompt: "A person bends down and pats a dog on the head."}
+  - {id: M20_pelle_fix, seed: 1020, duration: 4.0, prompt: "A person pushes something with a tool, then gives a thumbs up."}
+  - {id: M21_erik_no_step, seed: 1021, duration: 5.0, prompt: "A person reaches out with one foot, wobbles, and looks left and right in confusion."}
+  - {id: M22_lasse_plane, seed: 1022, duration: 3.0, prompt: "A person folds a paper and throws it forward."}
+  - {id: X01_erik_walk_phone, seed: 1101, duration: 5.0, prompt: "A person walks forward briskly, looking at a phone in one hand."}
+  - {id: X02_idle, seed: 1102, duration: 8.0, prompt: "A person stands still, shifting their weight slightly."}
+  - {id: X03_sofia_walk_laptop, seed: 1103, duration: 5.0, prompt: "A person walks forward slowly while looking down at a laptop held in one arm, then stops."}
+  - {id: X04_step_in, seed: 1104, duration: 4.0, prompt: "A person walks in from the side, stops and stands next to someone."}
+  - {id: X05_erik_look_up, seed: 1105, duration: 4.0, prompt: "A person looks up at something above their head and smiles."}
+  - {id: X06_mats_thumbs, seed: 1106, duration: 3.0, prompt: "A person leans to one side and gives an enthusiastic thumbs up."}
+  - {id: X07_crew_ready, seed: 1107, duration: 3.0, prompt: "A person stands up straight and salutes."}
+  - {id: X08_walk, seed: 1108, duration: 6.0, prompt: "A person walks forward at a normal pace."}

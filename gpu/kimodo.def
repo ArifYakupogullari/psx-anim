@@ -1,0 +1,37 @@
+Bootstrap: @BOOTSTRAP@
+From: @FROM@
+
+# Apptainer image for NVIDIA Kimodo (text-to-motion).
+# Template: gpu/setup.sh fills in @BOOTSTRAP@/@FROM@ (from BASE_IMAGE) and @KIMODO_COMMIT@
+# (sed, so it works with any Apptainer version) and builds it.
+# One .sif file instead of a venv: the group storage quota counts files, and a
+# torch/transformers venv is tens of thousands of them.
+
+%post
+    export PIP_NO_CACHE_DIR=1
+    python -m pip install --upgrade pip
+    # Kimodo's setup.py compiles MotionCorrection (C++/pybind11, used by its motion
+    # post-processing) with cmake. NGC's cmake is a pip shim that breaks inside pip's
+    # isolated build env, so install the build tools here and build without isolation.
+    python -m pip install "cmake>=3.24" pybind11 "setuptools>=61" wheel
+    cmake --version | head -1
+    export CMAKE_PREFIX_PATH="$(python -m pybind11 --cmakedir)${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
+    # torch comes from the NGC base image (2.8.0, NGC 25.11); Kimodo pins transformers==5.1.0 itself.
+    python -m pip install --no-build-isolation \
+        "kimodo @ git+https://github.com/nv-tlabs/kimodo.git@@KIMODO_COMMIT@" \
+        "huggingface_hub[cli]" pyyaml
+    python -c "import torch, transformers, peft, kimodo, motion_correction; print('torch', torch.__version__, 'transformers', transformers.__version__, 'cuda', torch.version.cuda)"
+
+%environment
+    export KIMODO_COMMIT=@KIMODO_COMMIT@
+    export TEXT_ENCODER_MODE=local
+    export GRADIO_ANALYTICS_ENABLED=False
+    export HF_HUB_DISABLE_TELEMETRY=1
+
+%labels
+    org.opencontainers.image.title kimodo
+    org.opencontainers.image.source https://github.com/nv-tlabs/kimodo
+    kimodo.commit @KIMODO_COMMIT@
+
+%help
+    apptainer exec --nv kimodo.sif python gpu/generate.py --prompts gpu/prompts.yaml --out out/test

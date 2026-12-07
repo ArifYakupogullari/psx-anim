@@ -1,0 +1,108 @@
+# The cast's voices (Qwen3-TTS on Vera; see README, "Voices"). Read by scripts/audio/voices.py.
+#
+# mode clone  (the narrator, many lines): the VoiceDesign model reads ref_text from the description
+#             `candidates` times (cast/narrator_<k>.wav, to audition); the Base model then clones
+#             candidate `pick` for every line, so all lines are one consistent voice. To keep a
+#             candidate from an earlier run, set ref_run: <run name> and pick: <k>.
+# mode design (characters with one to three short lines): each take is designed from the description
+#             plus the line's acting note in scripts/film/short.yaml, so the acting is per line.
+# mode custom (Qwen3-TTS CustomVoice, needs `gpu/tts_setup.sh custom`): one of Qwen's preset voices
+#             (`speaker`), the same voice on every line, with the line's acting note as instruction:
+#             consistent AND emotional. Voices whose model is not downloaded are skipped.
+# narrator_audition: every narrator line is voiced by each of these, so the narrator can be chosen by
+#             ear after one run; narrator_use is the one the cut takes (voices.py pick).
+# filter:     retro (default: the PS1 voice-over chain, band-limited, 11 kHz, light bit-crush) or clean.
+# scratch:    a macOS `say` voice used only for the timing preview before the Vera voices exist.
+# gain/pan:   placement in the mix.
+# takes:      takes per line. takes_pick: force a take per line id (ids as voices.py prints them),
+#             e.g. {"2.5_narrator": 2}; default: the take Whisper heard best, else take 1.
+language: English
+takes: 3
+takes_pick: {}
+filter: retro
+narrator_audition: [narrator]          # chosen 2026-12-06 from run samples1 (vs Ryan, Aiden)
+narrator_use: narrator
+voices:
+  narrator:
+    mode: clone
+    candidates: 4
+    pick: 1
+    ref_run: samples1                    # candidate 1 of the sample run, the voice Arif chose
+    instruct: >-
+      Male narrator in his forties with a warm, rich, lively voice. A charismatic storyteller who
+      sounds genuinely amused and excited: natural emotion, a smile in the voice, dynamic
+      intonation, like the narrator of a fun animated-film trailer. Human and natural, never monotone.
+    ref_text: >-
+      Now this... this is where it gets interesting! Nobody saw it coming. Not the crew, not the
+      boss, and certainly not the paper. But here we are, and it is wonderful.
+    scratch: Daniel
+  narrator_ryan:
+    mode: custom
+    speaker: Ryan
+    instruct: Narrate as a lively, warm storyteller with real emotion.
+  narrator_aiden:
+    mode: custom
+    speaker: Aiden
+    instruct: Narrate as a lively, warm storyteller with real emotion.
+  erik:
+    mode: design
+    instruct: >-
+      Male, mid-forties, Swedish site manager speaking English with a light Swedish accent. Bright,
+      warm, easily excited voice, a bit loud, very expressive.
+    scratch: "Eddy (English (UK))"
+    pan: 0.0
+  sofia:
+    mode: design
+    instruct: >-
+      Female, late twenties, Swedish BIM coordinator speaking English with a light Swedish accent.
+      Flat, dry, deadpan monotone, completely unimpressed, quiet.
+    scratch: "Flo (English (UK))"
+  lasse:
+    mode: design
+    instruct: >-
+      Male, about sixty, veteran Swedish carpenter speaking English with a Swedish accent. Low,
+      gravelly, slow and grumpy, a sceptical old-timer.
+    scratch: "Grandpa (English (UK))"
+  rev_b:
+    mode: design
+    instruct: Male construction worker in his thirties, nasal tenor voice, agitated, talking fast.
+    scratch: Fred
+    pan: -0.4
+  rev_d:
+    mode: design
+    instruct: Male construction worker in his forties, deep loud voice, indignant.
+    scratch: Albert
+    pan: 0.0
+  rev_f:
+    mode: design
+    instruct: Male construction worker in his twenties, high-pitched voice, exasperated and whiny.
+    scratch: Junior
+    pan: 0.4
+  mats:
+    mode: design
+    instruct: Male truck driver in his fifties with a big beard, booming hearty voice, Swedish accent.
+    scratch: Ralph
+    pan: 0.3
+  pelle:
+    mode: design
+    instruct: Male plumber in his thirties, relaxed and cheerful voice, slightly smug, Swedish accent.
+    scratch: "Reed (English (US))"
+    gain: 1.25                           # "Fixed." sits right after the wrench and ding, under the song
+  crew_1:
+    mode: design
+    instruct: Male construction worker, baritone, energetic.
+    scratch: "Eddy (English (US))"
+    pan: 0.2
+    gain: 0.7
+  crew_2:
+    mode: design
+    instruct: Male construction worker, tenor, energetic.
+    scratch: "Reed (English (UK))"
+    pan: -0.3
+    gain: 0.6
+  crew_3:
+    mode: design
+    instruct: Female construction worker in her thirties, strong confident voice, energetic.
+    scratch: "Flo (English (US))"
+    pan: 0.5
+    gain: 0.6

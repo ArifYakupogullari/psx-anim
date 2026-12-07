@@ -1,0 +1,26 @@
+Bootstrap: docker
+From: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+
+# Apptainer image for Qwen3-TTS (narrator + character voices). Built by gpu/tts_setup.sh build.
+# Base: the official PyTorch image (Docker Hub, pytorch/pytorch): torch 2.8.0 from PyPI, so the
+# torchaudio that qwen-tts pulls in can be pinned to the matching 2.8.0 (NGC's torch builds are
+# pre-release versions pip will not match). One .sif file, not a venv: the group quota counts files.
+# Licences: qwen-tts code Apache-2.0 (github.com/QwenLM/Qwen3-TTS); weights Apache-2.0 (HF model cards).
+
+%post
+    export PIP_NO_CACHE_DIR=1
+    python -m pip install --upgrade pip
+    python -m pip install "qwen-tts==0.1.1" "torch==2.8.0" "torchaudio==2.8.0" "huggingface_hub[cli]" pyyaml
+    python -c "import torch, transformers, qwen_tts, soundfile, librosa; print('torch', torch.__version__, 'transformers', transformers.__version__, 'cuda', torch.version.cuda)"
+
+%environment
+    export HF_HUB_DISABLE_TELEMETRY=1
+    export GRADIO_ANALYTICS_ENABLED=False
+
+%labels
+    org.opencontainers.image.title psx-anim-tts
+    org.opencontainers.image.source https://github.com/QwenLM/Qwen3-TTS
+    qwen_tts.version 0.1.1
+
+%help
+    apptainer exec --nv tts.sif python gpu/tts_generate.py --lines gpu/tts/lines.json --out out/tts/test

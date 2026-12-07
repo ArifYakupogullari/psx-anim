@@ -1,0 +1,62 @@
+# --- secrets -------------------------------------------------------------
+.env
+.env.*
+!.env.example
+gpu/.env
+*.token
+
+# --- your machine / cluster (see gpu/site.example.sh) ---------------------
+gpu/site.sh
+gpu_store/
+
+# --- generated output (rebuild with the scripts) -------------------------
+# voice takes, placements, cues and audition lists; asset contact sheets; procedural faces
+audio/*
+!audio/.gitkeep
+assets/library/*
+!assets/library/.gitkeep
+faces/*/
+gpu/tts/lines.json
+renders/*
+!renders/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# --- large binaries ------------------------------------------------------
+# Downloaded packs (zips and their extracted folders) stay local.
+assets/_incoming/*
+!assets/_incoming/.gitkeep
+# .blend files are rebuilt by the scripts. If you start hand-editing .blend
+# files, track them with git-lfs instead of removing these lines.
+*.blend
+*.blend1
+*.blend@
+# Motions from Vera and retargeted actions (rebuild with gpu/sync.sh pull + retarget.py)
+motions/raw/*
+!motions/raw/.gitkeep
+motions/retargeted/*
+!motions/retargeted/.gitkeep
+# Media
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.flac
+*.zip
+*.7z
+*.rar
+*.fbx
+*.glb
+*.gltf
+*.obj
+*.bvh
+*.npz
+*.sif
+*.mp3
+# Music tracks (licensed or not cleared) stay local; see assets/LICENSES.md
+assets/music/*
+
+# --- caches --------------------------------------------------------------
+__pycache__/
+*.pyc
+.DS_Store

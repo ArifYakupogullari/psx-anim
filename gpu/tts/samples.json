@@ -1,0 +1,160 @@
+{
+ "language": "English",
+ "takes": 2,
+ "voices": {
+  "erik": {
+   "mode": "design",
+   "instruct": "Male, mid-forties, Swedish site manager speaking English with a light Swedish accent. Bright, warm, easily excited voice, a bit loud, very expressive."
+  },
+  "lasse": {
+   "mode": "design",
+   "instruct": "Male, about sixty, veteran Swedish carpenter speaking English with a Swedish accent. Low, gravelly, slow and grumpy, a sceptical old-timer."
+  },
+  "mats": {
+   "mode": "design",
+   "instruct": "Male truck driver in his fifties with a big beard, booming hearty voice, Swedish accent."
+  },
+  "narrator": {
+   "mode": "clone",
+   "instruct": "Male narrator in his forties with a warm, rich, lively voice. A charismatic storyteller who sounds genuinely amused and excited: natural emotion, a smile in the voice, dynamic intonation, like the narrator of a fun animated-film trailer. Human and natural, never monotone.",
+   "ref_text": "Now this... this is where it gets interesting! Nobody saw it coming. Not the crew, not the boss, and certainly not the paper. But here we are, and it is wonderful.",
+   "candidates": 4,
+   "pick": 1
+  },
+  "narrator_aiden": {
+   "mode": "custom",
+   "instruct": "Narrate as a lively, warm storyteller with real emotion.",
+   "speaker": "Aiden"
+  },
+  "narrator_ryan": {
+   "mode": "custom",
+   "instruct": "Narrate as a lively, warm storyteller with real emotion.",
+   "speaker": "Ryan"
+  },
+  "pelle": {
+   "mode": "design",
+   "instruct": "Male plumber in his thirties, relaxed and cheerful voice, slightly smug, Swedish accent."
+  },
+  "sofia": {
+   "mode": "design",
+   "instruct": "Female, late twenties, Swedish BIM coordinator speaking English with a light Swedish accent. Flat, dry, deadpan monotone, completely unimpressed, quiet."
+  }
+ },
+ "lines": [
+  {
+   "id": "1.2_erik",
+   "voice": "erik",
+   "text": "Behold!",
+   "act": "Shouting proudly and triumphantly, like unveiling a holy relic."
+  },
+  {
+   "id": "1.2_narrator@narrator",
+   "voice": "narrator",
+   "text": "This is Erik. Today, he finally embraced Bim."
+  },
+  {
+   "id": "1.2_narrator@narrator_ryan",
+   "voice": "narrator_ryan",
+   "text": "This is Erik. Today, he finally embraced Bim.",
+   "act": "Warm and amused, building up with pride."
+  },
+  {
+   "id": "1.2_narrator@narrator_aiden",
+   "voice": "narrator_aiden",
+   "text": "This is Erik. Today, he finally embraced Bim.",
+   "act": "Warm and amused, building up with pride."
+  },
+  {
+   "id": "1.3_sofia",
+   "voice": "sofia",
+   "text": "Yay.",
+   "act": "Completely flat and unenthusiastic, barely bothered to say it."
+  },
+  {
+   "id": "2.2_narrator@narrator",
+   "voice": "narrator",
+   "text": "Well. Sort of."
+  },
+  {
+   "id": "2.2_narrator@narrator_ryan",
+   "voice": "narrator_ryan",
+   "text": "Well. Sort of.",
+   "act": "A comic pause, wry and a little embarrassed for him."
+  },
+  {
+   "id": "2.2_narrator@narrator_aiden",
+   "voice": "narrator_aiden",
+   "text": "Well. Sort of.",
+   "act": "A comic pause, wry and a little embarrassed for him."
+  },
+  {
+   "id": "2.7_lasse",
+   "voice": "lasse",
+   "text": "Paper never crashed.",
+   "act": "Calm, smug, matter-of-fact old wisdom."
+  },
+  {
+   "id": "6.3_mats",
+   "voice": "mats",
+   "text": "Right on time?!",
+   "act": "Shocked and delighted, he can't believe it."
+  },
+  {
+   "id": "8.2_narrator@narrator",
+   "voice": "narrator",
+   "text": "The machines do not. Spot walks every corridor."
+  },
+  {
+   "id": "8.2_narrator@narrator_ryan",
+   "voice": "narrator_ryan",
+   "text": "The machines do not. Spot walks every corridor.",
+   "act": "Hushed and mysterious, then admiring."
+  },
+  {
+   "id": "8.2_narrator@narrator_aiden",
+   "voice": "narrator_aiden",
+   "text": "The machines do not. Spot walks every corridor.",
+   "act": "Hushed and mysterious, then admiring."
+  },
+  {
+   "id": "9.2_narrator@narrator",
+   "voice": "narrator",
+   "text": "Not after the drywall. Not after the lawyers."
+  },
+  {
+   "id": "9.2_narrator@narrator_ryan",
+   "voice": "narrator_ryan",
+   "text": "Not after the drywall. Not after the lawyers.",
+   "act": "Comic escalation, landing the punchline on the lawyers."
+  },
+  {
+   "id": "9.2_narrator@narrator_aiden",
+   "voice": "narrator_aiden",
+   "text": "Not after the drywall. Not after the lawyers.",
+   "act": "Comic escalation, landing the punchline on the lawyers."
+  },
+  {
+   "id": "9.3_pelle",
+   "voice": "pelle",
+   "text": "Fixed.",
+   "act": "Satisfied and casual, a little smug."
+  },
+  {
+   "id": "10.4_narrator@narrator",
+   "voice": "narrator",
+   "text": "Connect them, analyse their strength, and the site starts to think."
+  },
+  {
+   "id": "10.4_narrator@narrator_ryan",
+   "voice": "narrator_ryan",
+   "text": "Connect them, analyse their strength, and the site starts to think.",
+   "act": "Visionary, rising to a climax."
+  },
+  {
+   "id": "10.4_narrator@narrator_aiden",
+   "voice": "narrator_aiden",
+   "text": "Connect them, analyse their strength, and the site starts to think.",
+   "act": "Visionary, rising to a climax."
+  }
+ ]
+}

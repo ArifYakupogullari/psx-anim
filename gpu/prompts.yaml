@@ -1,0 +1,31 @@
+# Batch of Kimodo motion jobs. gpu/generate.py reads this file.
+#
+# Per motion: id (file-safe, unique), prompt, duration (s, max 10 per prompt),
+# variants (samples per prompt), seed (same seed + prompt = same result).
+# Optional per motion: model, diffusion_steps, cfg_type (nocfg|regular|separated),
+# cfg_weight (one float for regular, [text, constraint] for separated).
+#
+# Kimodo prompts work best as plain third-person descriptions of the body
+# motion ("A person ..."), one action per sentence.
+
+defaults:
+  model: kimodo-soma-rp-v1.2
+  diffusion_steps: 100
+  variants: 2
+  bvh: true
+
+motions:
+  - id: test_wave
+    prompt: "A person waves."
+    duration: 3.5
+    seed: 101
+
+  - id: test_slip_fall
+    prompt: "A person slips and falls backwards."
+    duration: 4.0
+    seed: 202
+
+  - id: test_celebrate
+    prompt: "A person celebrates with both arms raised."
+    duration: 3.5
+    seed: 303
